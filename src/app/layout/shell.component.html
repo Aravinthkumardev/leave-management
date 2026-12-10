@@ -4,7 +4,7 @@
     <nav [attr.aria-label]="'navigation' | translate">
       @for (link of links; track link.path) {
         @if (!link.manager || auth.isManager()) {
-          <a [routerLink]="['/leave', link.path]" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="mobileOpen.set(false)">
+          <a [routerLink]="'/leave/' + link.path" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="mobileOpen.set(false)">
             <span aria-hidden="true">{{ link.icon }}</span>{{ link.label | translate }}
           </a>
         }
