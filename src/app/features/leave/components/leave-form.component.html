@@ -1,0 +1,44 @@
+<div class="max-w-3xl mx-auto">
+  <h1 class="text-2xl font-semibold mb-2">{{ (editing ? 'edit' : team ? 'teamCreate' : 'apply') | translate }}</h1>
+  <p class="mb-5" style="color:var(--text-secondary)">{{ 'formSubtitle' | translate }}</p>
+  @if (loading()) { <p class="panel" role="status">{{ 'loading' | translate }}</p> }
+  @else if (loadError()) { <p class="panel" role="alert">{{ loadError() | translate }}</p> }
+  @else {
+    <form [formGroup]="form" (ngSubmit)="save()" class="panel grid gap-5">
+      @if (isTeamRecord() && !editing) {
+        <div><span class="block mb-2 font-medium">{{ 'employee' | translate }} *</span><app-employee-select [employees]="employeeOptions()" formControlName="employeeId" /></div>
+      } @else { <div><span class="block mb-1 font-medium">{{ 'employee' | translate }}</span><p>{{ selectedName() }}</p></div> }
+      <label class="grid gap-2">{{ 'leaveType' | translate }} *
+        <select formControlName="leaveTypeId"><option [ngValue]="null">{{ 'selectType' | translate }}</option>
+          @for (type of types(); track type.id) { <option [ngValue]="type.id">{{ ('type.' + type.id) | translate }}</option> }
+        </select>
+      </label>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="grid gap-2">{{ 'startDate' | translate }} *<input type="date" formControlName="startDate" [min]="today" /></label>
+        <label class="grid gap-2">{{ 'endDate' | translate }} *<input type="date" formControlName="endDate" [min]="form.controls.startDate.value || today" /></label>
+      </div>
+      <fieldset class="grid gap-2"><legend class="font-medium mb-2">{{ 'duration' | translate }} *</legend>
+        <div class="flex flex-wrap gap-4">
+          <label class="flex gap-2 items-center"><input type="radio" formControlName="durationType" value="full" />{{ 'fullDay' | translate }}</label>
+          <label class="flex gap-2 items-center"><input type="radio" formControlName="durationType" value="half" />{{ 'halfDay' | translate }}</label>
+        </div>
+      </fieldset>
+      <label class="grid gap-2">{{ 'reason' | translate }} *<textarea formControlName="reason" rows="4" maxlength="500"></textarea></label>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="panel"><small>{{ 'requestedDays' | translate }}</small><div class="text-2xl font-semibold">{{ days() }}</div></div>
+        <div class="panel"><small>{{ 'available' | translate }}</small><div class="text-2xl font-semibold">{{ balance()?.available ?? '—' }}</div></div>
+      </div>
+      @if (holidayState().loading) { <p role="status">{{ 'holidayLoading' | translate }}</p> }
+      @if (holidayState().error) { <p role="alert" style="color:var(--danger)">{{ 'holidayFailed' | translate }}</p> }
+      @if (form.touched && form.invalid) {
+        <p role="alert" style="color:var(--danger)">{{ (form.hasError('dateOrder') ? 'dateOrder' : form.hasError('pastDate') ? 'pastDate' : form.hasError('crossYear') ? 'crossYear' : form.hasError('halfDayRange') ? 'halfDayRange' : 'requiredFields') | translate }}</p>
+      }
+      @if (policyError()) { <p role="alert" style="color:var(--danger)">{{ policyError() | translate }}</p> }
+      @if (saveError()) { <p role="alert" style="color:var(--danger)">{{ saveError() | translate }}</p> }
+      <div class="flex justify-end gap-3">
+        <a class="px-4 py-3" [routerLink]="isTeamRecord() ? '/leave/team' : '/leave/my'">{{ 'back' | translate }}</a>
+        <button type="submit" class="primary" [disabled]="saving() || holidayState().loading || holidayState().error">{{ (saving() ? 'saving' : 'save') | translate }}</button>
+      </div>
+    </form>
+  }
+</div>
