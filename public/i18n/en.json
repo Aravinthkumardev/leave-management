@@ -19,5 +19,6 @@
   "employee": "Employee",
   "manager": "Manager",
   "admin": "Admin",
-  "comingSoon": "This feature is being implemented."
+  "comingSoon": "This feature is being implemented.",
+  "selectEmployee": "Select employee"
 }
