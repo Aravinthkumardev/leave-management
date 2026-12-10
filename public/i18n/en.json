@@ -61,5 +61,26 @@
     "1": "Annual leave",
     "2": "Sick leave",
     "3": "Casual leave"
-  }
+  },
+  "search": "Search",
+  "status": "Status",
+  "all": "All",
+  "department": "Department",
+  "reset": "Reset filters",
+  "records": "records",
+  "tableView": "Table",
+  "cardView": "Cards",
+  "pagination": "Pagination",
+  "page": "Page",
+  "previous": "Previous",
+  "next": "Next",
+  "empty": "No matching records.",
+  "actions": "Actions",
+  "days": "days",
+  "view": "View",
+  "approve": "Approve",
+  "reject": "Reject",
+  "cancel": "Cancel request",
+  "confirm": "Confirm",
+  "confirmAction": "Are you sure you want to continue?"
 }

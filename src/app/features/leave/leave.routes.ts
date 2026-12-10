@@ -4,10 +4,10 @@ const pending = () => import('./placeholder.component').then(m => m.PlaceholderC
 export const LEAVE_ROUTES: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
   { path: 'dashboard', loadComponent: pending, data: { title: 'dashboard' } },
-  { path: 'my', loadComponent: pending, data: { title: 'myLeave' } },
+  { path: 'my', loadComponent: () => import('./applications/leave-list.component').then(m => m.LeaveListComponent), data: { title: 'myLeave' } },
   { path: 'my/balance', loadComponent: pending, data: { title: 'myBalance' } },
   { path: 'my/create', loadComponent: () => import('./components/leave-form.component').then(m => m.LeaveFormComponent), data: { title: 'apply' } },
-  { path: 'team', canActivate: [managerGuard], loadComponent: pending, data: { title: 'teamLeave' } },
+  { path: 'team', canActivate: [managerGuard], loadComponent: () => import('./applications/leave-list.component').then(m => m.LeaveListComponent), data: { title: 'teamLeave', team: true } },
   { path: 'team/balance', canActivate: [managerGuard], loadComponent: pending, data: { title: 'teamBalance' } },
   { path: 'team/create', canActivate: [managerGuard], loadComponent: () => import('./components/leave-form.component').then(m => m.LeaveFormComponent), data: { title: 'teamCreate', team: true } },
   { path: 'calendar', loadComponent: pending, data: { title: 'calendar' } },

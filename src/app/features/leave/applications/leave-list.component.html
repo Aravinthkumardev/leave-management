@@ -1,0 +1,29 @@
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5"><h1 class="text-2xl font-semibold">{{ (team?'teamLeave':'myLeave') | translate }}</h1><a class="primary" [routerLink]="team?'/leave/team/create':'/leave/my/create'">+ {{ (team?'teamCreate':'apply') | translate }}</a></div>
+<section class="panel mb-4"><form class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" [formGroup]="filters">
+<label class="grid gap-1">{{ 'search' | translate }}<input type="search" formControlName="search" [placeholder]="'search' | translate"></label>
+<label class="grid gap-1">{{ 'status' | translate }}<select formControlName="status"><option value="">{{ 'all' | translate }}</option>@for (s of ['pending','approved','rejected','cancelled'];track s){<option [value]="s">{{ s | translate }}</option>}</select></label>
+<label class="grid gap-1">{{ 'leaveType' | translate }}<select formControlName="type"><option value="">{{ 'all' | translate }}</option>@for (id of [1,2,3];track id){<option [value]="id">{{ ('type.'+id) | translate }}</option>}</select></label>
+@if(team){
+<label class="grid gap-1">{{ 'department' | translate }}<select formControlName="department"><option value="">{{ 'all' | translate }}</option>@for(d of departments();track d.id){<option [value]="d.id">{{ d.name }}</option>}</select></label>
+<label class="grid gap-1">{{ 'employee' | translate }}<select formControlName="employee"><option value="">{{ 'all' | translate }}</option>@for(e of scopedEmployees();track e.id){<option [value]="e.id">{{ e.name }}</option>}</select></label>
+}
+<label class="grid gap-1">{{ 'startDate' | translate }}<input type="date" formControlName="from"></label>
+<label class="grid gap-1">{{ 'endDate' | translate }}<input type="date" formControlName="to"></label>
+<div class="flex items-end"><button type="button" (click)="reset()">{{ 'reset' | translate }}</button></div>
+</form></section>
+<div class="flex justify-between items-center gap-3 mb-4"><span>{{ filtered().length }} {{ 'records' | translate }}</span><app-view-toggle [mode]="mode()" (change)="mode.set($event)" /></div>
+@if(actionError()){<p role="alert" class="panel mb-3">{{ actionError() | translate }}</p>}
+@if(loading()){<p class="panel" role="status">{{ 'loading' | translate }}</p>}
+@else if(error()){<p class="panel" role="alert">{{ error() | translate }}</p>}
+@else if(!filtered().length){<p class="panel">{{ 'empty' | translate }}</p>}
+@else{
+@if(mode()==='table'){
+<div class="panel overflow-x-auto p-0"><table class="w-full text-start"><thead><tr>@if(team){<th>{{ 'employee' | translate }}</th><th>{{ 'department' | translate }}</th>}<th>{{ 'leaveType' | translate }}</th><th>{{ 'startDate' | translate }}</th><th>{{ 'endDate' | translate }}</th><th>{{ 'duration' | translate }}</th><th>{{ 'reason' | translate }}</th><th>{{ 'status' | translate }}</th><th>{{ 'actions' | translate }}</th></tr></thead>
+<tbody>@for(l of rows();track l.id){<tr>@if(team){<td>{{ name(l.employeeId) }}</td><td>{{ department(l.employeeId) }}</td>}<td>{{ ('type.'+l.leaveTypeId) | translate }}</td><td>{{ l.startDate }}</td><td>{{ l.endDate }}</td><td>{{ l.days }}</td><td class="reason">{{ l.reason }}</td><td><app-leave-status [status]="l.status" /></td><td><ng-container [ngTemplateOutlet]="actionButtons" [ngTemplateOutletContext]="{$implicit:l}" /></td></tr>}</tbody></table></div>
+}@else{
+<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">@for(l of rows();track l.id){<article class="panel grid gap-3"><div class="flex justify-between gap-2"><h2 class="font-semibold">{{ ('type.'+l.leaveTypeId) | translate }}</h2><app-leave-status [status]="l.status" /></div>@if(team){<p>{{ name(l.employeeId) }} · {{ department(l.employeeId) }}</p>}<p>{{ l.startDate }} – {{ l.endDate }} · {{ l.days }} {{ 'days' | translate }}</p><p class="reason">{{ l.reason }}</p><ng-container [ngTemplateOutlet]="actionButtons" [ngTemplateOutletContext]="{$implicit:l}" /></article>}</div>
+}
+<app-pagination [total]="filtered().length" [page]="currentPage()" [size]="pageSize" (pageChange)="page.set($event)" />
+}
+<ng-template #actionButtons let-l><div class="flex flex-wrap gap-2"><a class="link" [routerLink]="['/leave',l.id,'view']">{{ 'view' | translate }}</a>@if(l.status==='pending'){<a class="link" [routerLink]="['/leave',l.id,'edit']">{{ 'edit' | translate }}</a>@if(team){<button type="button" [disabled]="busy()" (click)="ask(l.id,'approved')">{{ 'approve' | translate }}</button><button type="button" [disabled]="busy()" (click)="ask(l.id,'rejected')">{{ 'reject' | translate }}</button>}@else{<button type="button" [disabled]="busy()" (click)="ask(l.id,'cancelled')">{{ 'cancel' | translate }}</button>}}</div></ng-template>
+@if(selected();as selection){<app-confirmation [title]="selection.action==='approved'?'approve':selection.action==='rejected'?'reject':'cancel'" [showComments]="selection.action!=='cancelled'" (cancel)="selected.set(null)" (confirm)="confirm($event)" />}
