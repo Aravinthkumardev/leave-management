@@ -102,5 +102,10 @@
   "byType": "Leave by type",
   "byStatus": "Leave by status",
   "byDepartment": "Leave by department",
-  "recentApplications": "Leave applications"
+  "recentApplications": "Leave applications",
+  "departmentNames": {
+    "1": "Engineering",
+    "2": "Human Resources",
+    "3": "Finance"
+  }
 }

@@ -1,17 +1,6 @@
 <div class="flex flex-wrap items-center justify-between gap-3 mb-5"><h1 class="text-2xl font-semibold">{{ (report?'reports':'dashboard') | translate }}</h1><a class="primary" routerLink="/leave/my/create">+ {{ 'apply' | translate }}</a></div>
 @if(report||auth.isManager()){
-<section class="panel mb-5"><form [formGroup]="filters" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-@if(auth.isManager()){<label class="grid gap-1">{{ 'scope' | translate }}<select formControlName="scope" (change)="changeScope()"><option value="own">{{ 'ownScope' | translate }}</option><option value="team">{{ 'teamScope' | translate }}</option></select></label>}
-@if(report){
-<label class="grid gap-1">{{ 'department' | translate }}<select formControlName="department"><option value="">{{ 'all' | translate }}</option>@for(d of data().departments;track d.id){<option [value]="d.id">{{ d.name }}</option>}</select></label>
-<label class="grid gap-1">{{ 'employee' | translate }}<select formControlName="employee"><option value="">{{ 'all' | translate }}</option>@for(e of scoped();track e.id){<option [value]="e.id">{{ e.name }}</option>}</select></label>
-<label class="grid gap-1">{{ 'leaveType' | translate }}<select formControlName="type"><option value="">{{ 'all' | translate }}</option>@for(t of data().types;track t.id){<option [value]="t.id">{{ ('type.'+t.id) | translate }}</option>}</select></label>
-<label class="grid gap-1">{{ 'status' | translate }}<select formControlName="status"><option value="">{{ 'all' | translate }}</option>@for(s of ['pending','approved','rejected','cancelled'];track s){<option [value]="s">{{ s | translate }}</option>}</select></label>
-<label class="grid gap-1">{{ 'startDate' | translate }}<input type="date" formControlName="from"></label>
-<label class="grid gap-1">{{ 'endDate' | translate }}<input type="date" formControlName="to"></label>
-<div class="flex items-end"><button type="button" (click)="reset()">{{ 'reset' | translate }}</button></div>
-}
-</form></section>
+<app-leave-filter [form]="filters" [types]="data().types" [departments]="data().departments" [employees]="scoped()" [showScope]="auth.isManager()" [showPeople]="report" [showFilters]="report" (scopeChange)="changeScope()" (reset)="reset()" />
 }
 @if(loading()){<p class="panel" role="status">{{ 'loading' | translate }}</p>}
 @else if(error()){<p class="panel" role="alert">{{ error() | translate }}</p>}

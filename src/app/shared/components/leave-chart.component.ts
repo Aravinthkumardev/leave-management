@@ -14,16 +14,16 @@ export class LeaveChartComponent {
  private readonly languageEvent=toSignal(this.translate.onLangChange);
  constructor(){
   effect(onCleanup=>{
-   const target=this.host(),points=this.points(),kind=this.kind(),rtl=this.locale.language()==='ar',dark=this.theme.theme()==='dark';
+   const target=this.host(),points=this.points(),kind=this.kind(),rtl=this.locale.language()==='ar'; this.theme.theme();
    this.languageEvent();
    if(!target||!points.length)return;
    const label=(key:string)=>String(this.translate.instant(key));
    const chart=Highcharts.chart(target.nativeElement,{
     chart:{type:kind,backgroundColor:'transparent',height:265,style:{fontFamily:'inherit'},animation:false},
-    title:{text:undefined},credits:{enabled:false},legend:{enabled:false},colors:[dark?'#818cf8':'#4f46e5'],
+    title:{text:undefined},credits:{enabled:false},legend:{enabled:false},colors:['var(--primary)'],
     xAxis:{categories:points.map(p=>p.translate?label(p.label):p.label),reversed:rtl,labels:{style:{color:'var(--text-secondary)'}},lineColor:'var(--border)',tickColor:'var(--border)'},
     yAxis:{min:0,allowDecimals:false,opposite:rtl,title:{text:undefined},labels:{style:{color:'var(--text-secondary)'}},gridLineColor:'var(--border)'},
-    tooltip:{backgroundColor:dark?'#1e293b':'#ffffff',style:{color:dark?'#f1f5f9':'#1e293b'},headerFormat:'{point.key}<br/>',pointFormat:'{point.y}'},
+    tooltip:{backgroundColor:'var(--surface)',style:{color:'var(--text)'},headerFormat:'{point.key}<br/>',pointFormat:'{point.y}'},
     plotOptions:{series:{animation:false}},
     series:[{type:kind,name:label(this.title()),data:points.map(p=>p.value)}] as Highcharts.SeriesOptionsType[]
    });

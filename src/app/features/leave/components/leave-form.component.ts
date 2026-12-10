@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
@@ -7,6 +7,8 @@ import { catchError, combineLatest, map, of, startWith, switchMap, take, finaliz
 import { Employee, LeaveApplication, LeaveDraft, LeaveType, PublicHoliday, DurationType } from '../../../core/models/leave.model';
 import { EmployeeService } from '../../../core/services/employee.service';
 import { AuthService } from '../../../core/services/auth.service';
+import { DateRangePickerComponent } from '../../../shared/components/date-range-picker.component';
+import { LeaveRequestService } from '../services/leave-request.service';
 import { EmployeeSelectComponent } from '../../../shared/components/employee-select.component';
 import { calculateBalance, hasAvailableBalance, hasOverlap, localToday, workingDays } from '../../../shared/utils/leave-policy';
 import { leaveDateValidator } from '../../../shared/validators/leave.validators';
@@ -14,12 +16,14 @@ import { LeaveService } from '../services/leave.service';
 import { PublicHolidayService } from '../services/public-holiday.service';
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, EmployeeSelectComponent],
+  imports: [ReactiveFormsModule, RouterLink, TranslatePipe, EmployeeSelectComponent, DateRangePickerComponent],
   templateUrl: './leave-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LeaveFormComponent {
   private readonly fb = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly requests = inject(LeaveRequestService);
   private readonly auth = inject(AuthService);
   private readonly employeesApi = inject(EmployeeService);
   private readonly leavesApi = inject(LeaveService);
@@ -103,17 +107,13 @@ export class LeaveFormComponent {
     }
     const draft: LeaveDraft = {...v, employeeId:v.employeeId, leaveTypeId:v.leaveTypeId, reason:v.reason.trim(),days:this.days()};
     this.saving.set(true); this.saveError.set('');
-    // Re-check the latest mock API state before writing.
-    this.leavesApi.refresh();
-    this.leavesApi.applications$.pipe(take(1),switchMap(leaves => {
-      this.leaves.set(leaves);
-      const existing = leaves.find(l => l.id === this.id);
-      if (this.editing && (!existing || existing.status !== 'pending' || existing.employeeId !== employee.id)) { this.saveError.set('unauthorized'); return of(null); }
-      if (this.policyError()) return of(null);
-      return this.id === undefined ? this.leavesApi.create(draft) : this.leavesApi.update(this.id,draft);
-    }),finalize(() => this.saving.set(false))).subscribe({
-      next: result => { if (result) void this.router.navigate(['/leave',result.id,'view']); },
-      error: () => this.saveError.set('saveFailed')
+    this.requests.save(draft,this.id).pipe(takeUntilDestroyed(this.destroyRef),finalize(()=>this.saving.set(false))).subscribe({
+      next: result => { void this.router.navigate(['/leave',result.id,'view']); },
+      error: (error: unknown) => {
+        const key = error instanceof Error ? error.message : '';
+        const allowed = ['requiredFields','dateOrder','pastDate','crossYear','halfDayRange','unauthorized','noWorkingDays','overlap','insufficientBalance'];
+        this.saveError.set(allowed.includes(key) ? key : 'saveFailed');
+      }
     });
   }
 }

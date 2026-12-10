@@ -9,17 +9,18 @@ import { AuthService } from '../../../core/services/auth.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { DashboardService } from '../services/dashboard.service';
 import { ReportService } from '../services/report.service';
+import { LeaveFilterComponent, createLeaveFilters } from '../../../shared/components/leave-filter.component';
 import { StatCardComponent } from '../../../shared/components/stat-card.component';
 import { ChartPoint, LeaveChartComponent } from '../../../shared/components/leave-chart.component';
 import { LeaveStatusComponent } from '../../../shared/components/leave-status.component';
 import { PaginationComponent } from '../../../shared/components/pagination.component';
-@Component({imports:[ReactiveFormsModule,RouterLink,TranslatePipe,StatCardComponent,LeaveChartComponent,LeaveStatusComponent,PaginationComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-dashboard.component.html',styles:['th,td{text-align:start;padding:12px;border-bottom:1px solid var(--border)}th{color:var(--text-secondary);background:var(--background);white-space:nowrap}']})
+@Component({imports:[LeaveFilterComponent,ReactiveFormsModule,RouterLink,TranslatePipe,StatCardComponent,LeaveChartComponent,LeaveStatusComponent,PaginationComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-dashboard.component.html',styles:['th,td{text-align:start;padding:12px;border-bottom:1px solid var(--border)}th{color:var(--text-secondary);background:var(--background);white-space:nowrap}']})
 export class LeaveDashboardComponent {
  readonly auth=inject(AuthService);private readonly locale=inject(LanguageService);private readonly dashboard=inject(DashboardService);private readonly reports=inject(ReportService);
  readonly report=inject(ActivatedRoute).snapshot.data['report']===true;
  readonly data=signal<{employees:Employee[];departments:Department[];types:LeaveType[];leaves:LeaveApplication[]}>({employees:[],departments:[],types:[],leaves:[]});
  readonly loading=signal(true);readonly error=signal('');readonly page=signal(1);readonly pageSize=8;readonly year=new Date().getFullYear();
- readonly filters=inject(FormBuilder).nonNullable.group({scope:this.auth.isManager()?'team':'own',department:'',employee:'',type:'',status:'',from:'',to:''});
+ readonly filters=createLeaveFilters(inject(FormBuilder),this.auth.isManager()?'team':'own');
  readonly criteria=toSignal(this.filters.valueChanges.pipe(debounceTime(150),map(()=>this.filters.getRawValue())),{initialValue:this.filters.getRawValue()});
  readonly scoped=computed(()=>this.data().employees.filter(e=>this.auth.isManager()&&this.criteria().scope==='team'?this.auth.canManage(e):e.id===this.auth.user().id));
  readonly selectedEmployees=computed(()=>{const f=this.criteria();return this.scoped().filter(e=>(!f.employee||e.id===Number(f.employee))&&(!f.department||e.departmentId===Number(f.department)));});
@@ -32,7 +33,7 @@ export class LeaveDashboardComponent {
  });
  readonly byType=computed<ChartPoint[]>(()=>this.data().types.map(t=>({label:'type.'+t.id,translate:true,value:this.filtered().filter(l=>l.leaveTypeId===t.id).length})));
  readonly byStatus=computed<ChartPoint[]>(()=>['pending','approved','rejected','cancelled'].map(s=>({label:s,translate:true,value:this.filtered().filter(l=>l.status===s).length})));
- readonly byDepartment=computed<ChartPoint[]>(()=>this.data().departments.map(d=>({label:d.name,value:this.filtered().filter(l=>this.data().employees.some(e=>e.id===l.employeeId&&e.departmentId===d.id)).length})));
+ readonly byDepartment=computed<ChartPoint[]>(()=>this.data().departments.map(d=>({label:'departmentNames.'+d.id,translate:true,value:this.filtered().filter(l=>this.data().employees.some(e=>e.id===l.employeeId&&e.departmentId===d.id)).length})));
  readonly currentPage=computed(()=>Math.min(this.page(),Math.max(1,Math.ceil(this.filtered().length/this.pageSize))));
  readonly rows=computed(()=>this.filtered().slice((this.currentPage()-1)*this.pageSize,this.currentPage()*this.pageSize));
  constructor(){

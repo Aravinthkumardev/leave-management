@@ -13,10 +13,7 @@
           @for (type of types(); track type.id) { <option [ngValue]="type.id">{{ ('type.' + type.id) | translate }}</option> }
         </select>
       </label>
-      <div class="grid gap-4 sm:grid-cols-2">
-        <label class="grid gap-2">{{ 'startDate' | translate }} *<input type="date" formControlName="startDate" [min]="today" /></label>
-        <label class="grid gap-2">{{ 'endDate' | translate }} *<input type="date" formControlName="endDate" [min]="form.controls.startDate.value || today" /></label>
-      </div>
+      <app-date-range-picker [start]="form.controls.startDate" [end]="form.controls.endDate" [min]="today" [required]="true" />
       <fieldset class="grid gap-2"><legend class="font-medium mb-2">{{ 'duration' | translate }} *</legend>
         <div class="flex flex-wrap gap-4">
           <label class="flex gap-2 items-center"><input type="radio" formControlName="durationType" value="full" />{{ 'fullDay' | translate }}</label>

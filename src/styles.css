@@ -54,3 +54,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Logical alignment follows document.dir. Keep ISO date inputs stable in both languages. */
 html[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
 input[type="date"]{direction:ltr;text-align:start}
+
+:root{--overlay:rgb(0 0 0 / .45);--panel-shadow:0 8px 32px #0002}

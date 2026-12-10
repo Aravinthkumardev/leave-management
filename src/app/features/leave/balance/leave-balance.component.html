@@ -3,7 +3,7 @@
 <label class="grid gap-1">{{ 'year' | translate }}<select formControlName="year">@for(y of years;track y){<option [ngValue]="y">{{ y }}</option>}</select></label>
 <label class="grid gap-1">{{ 'leaveType' | translate }}<select formControlName="type"><option value="">{{ 'all' | translate }}</option>@for(t of types();track t.id){<option [value]="t.id">{{ ('type.'+t.id) | translate }}</option>}</select></label>
 @if(team){
-<label class="grid gap-1">{{ 'department' | translate }}<select formControlName="department"><option value="">{{ 'all' | translate }}</option>@for(d of departments();track d.id){<option [value]="d.id">{{ d.name }}</option>}</select></label>
+<label class="grid gap-1">{{ 'department' | translate }}<select formControlName="department"><option value="">{{ 'all' | translate }}</option>@for(d of departments();track d.id){<option [value]="d.id">{{ ('departmentNames.'+d.id) | translate }}</option>}</select></label>
 <label class="grid gap-1">{{ 'employee' | translate }}<select formControlName="employee"><option value="">{{ 'all' | translate }}</option>@for(e of scoped();track e.id){<option [value]="e.id">{{ e.name }}</option>}</select></label>
 }
 </form></section>

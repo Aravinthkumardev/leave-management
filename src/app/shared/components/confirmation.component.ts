@@ -6,7 +6,7 @@ template:`<dialog #dialog class="panel w-full max-w-md m-auto text-start" (cance
 <h2 class="text-lg font-semibold mb-3">{{ title() | translate }}</h2><p class="mb-4">{{ 'confirmAction' | translate }}</p>
 @if (showComments()) {<label class="grid gap-2 mb-4">{{ 'comments' | translate }}<textarea [(ngModel)]="comments" rows="3" maxlength="500"></textarea></label>}
 <div class="flex justify-end gap-2"><button type="button" (click)="cancel.emit()">{{ 'back' | translate }}</button><button type="button" class="primary" (click)="confirm.emit(comments.trim())">{{ 'confirm' | translate }}</button></div></dialog>`,
-styles:['dialog{color:var(--text)}dialog::backdrop{background:rgb(0 0 0 / .45)}']})
+styles:['dialog{color:var(--text)}dialog::backdrop{background:var(--overlay)}']})
 export class ConfirmationComponent {
  readonly title=input.required<string>();readonly showComments=input(false);readonly confirm=output<string>();readonly cancel=output<void>();
  readonly dialog=viewChild.required<ElementRef<HTMLDialogElement>>('dialog');comments='';
