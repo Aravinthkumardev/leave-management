@@ -1,0 +1,28 @@
+<div class="shell">
+  <aside [class.open]="mobileOpen()" class="sidebar">
+    <div class="brand"><span class="brand-icon">L</span><div><strong>LeaveFlow</strong><small>{{ 'workspace' | translate }}</small></div></div>
+    <nav [attr.aria-label]="'navigation' | translate">
+      @for (link of links; track link.path) {
+        @if (!link.manager || auth.isManager()) {
+          <a [routerLink]="['/leave', link.path]" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="mobileOpen.set(false)">
+            <span aria-hidden="true">{{ link.icon }}</span>{{ link.label | translate }}
+          </a>
+        }
+      }
+    </nav>
+    <a class="primary apply" routerLink="/leave/my/create" (click)="mobileOpen.set(false)">+ {{ 'apply' | translate }}</a>
+    <small class="demo">{{ 'demo' | translate }}</small>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="menu" type="button" [attr.aria-expanded]="mobileOpen()" [attr.aria-label]="'navigation' | translate" (click)="mobileOpen.set(!mobileOpen())">☰</button>
+      <div class="top-title">{{ 'workspace' | translate }}</div>
+      <div class="controls">
+        <label><span class="sr-only">{{ 'language' | translate }}</span><select [value]="language()" (change)="setLanguage($any($event.target).value)"><option value="en">English</option><option value="ta">தமிழ்</option></select></label>
+        <button type="button" (click)="theme.toggle()" [attr.aria-label]="'theme' | translate">{{ theme.theme() === 'light' ? '☾' : '☀' }}</button>
+        <label><span class="sr-only">{{ 'user' | translate }}</span><select [value]="auth.user().id" (change)="selectUser($any($event.target).value)">@for (user of users; track user.id) { <option [value]="user.id">{{ user.name }} · {{ user.role | translate }}</option> }</select></label>
+      </div>
+    </header>
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>

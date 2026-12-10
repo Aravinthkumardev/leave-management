@@ -1,0 +1,17 @@
+import { Routes } from '@angular/router';
+import { managerGuard } from '../../core/guards/manager.guard';
+const pending = () => import('./placeholder.component').then(m => m.PlaceholderComponent);
+export const LEAVE_ROUTES: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+  { path: 'dashboard', loadComponent: pending, data: { title: 'dashboard' } },
+  { path: 'my', loadComponent: pending, data: { title: 'myLeave' } },
+  { path: 'my/balance', loadComponent: pending, data: { title: 'myBalance' } },
+  { path: 'my/create', loadComponent: pending, data: { title: 'apply' } },
+  { path: 'team', canActivate: [managerGuard], loadComponent: pending, data: { title: 'teamLeave' } },
+  { path: 'team/balance', canActivate: [managerGuard], loadComponent: pending, data: { title: 'teamBalance' } },
+  { path: 'team/create', canActivate: [managerGuard], loadComponent: pending, data: { title: 'teamCreate' } },
+  { path: 'calendar', loadComponent: pending, data: { title: 'calendar' } },
+  { path: 'reports', loadComponent: pending, data: { title: 'reports' } },
+  { path: ':id/view', loadComponent: pending, data: { title: 'details' } },
+  { path: ':id/edit', loadComponent: pending, data: { title: 'edit' } }
+];

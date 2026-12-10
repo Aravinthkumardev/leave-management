@@ -1,0 +1,23 @@
+{
+  "dashboard": "Dashboard",
+  "myLeave": "My applications",
+  "myBalance": "My balance",
+  "apply": "Apply for leave",
+  "teamLeave": "Team applications",
+  "teamBalance": "Team balance",
+  "teamCreate": "Apply for team member",
+  "calendar": "Leave calendar",
+  "reports": "Reports",
+  "details": "Leave details",
+  "edit": "Edit leave",
+  "workspace": "Leave management",
+  "navigation": "Main navigation",
+  "demo": "Demo workspace · simulated access",
+  "language": "Language",
+  "theme": "Toggle theme",
+  "user": "Select demo user",
+  "employee": "Employee",
+  "manager": "Manager",
+  "admin": "Admin",
+  "comingSoon": "This feature is being implemented."
+}
