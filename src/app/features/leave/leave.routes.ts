@@ -10,7 +10,7 @@ export const LEAVE_ROUTES: Routes = [
   { path: 'team', canActivate: [managerGuard], loadComponent: () => import('./applications/leave-list.component').then(m => m.LeaveListComponent), data: { title: 'teamLeave', team: true } },
   { path: 'team/balance', canActivate: [managerGuard], loadComponent: () => import('./balance/leave-balance.component').then(m => m.LeaveBalanceComponent), data: { title: 'teamBalance', team: true } },
   { path: 'team/create', canActivate: [managerGuard], loadComponent: () => import('./components/leave-form.component').then(m => m.LeaveFormComponent), data: { title: 'teamCreate', team: true } },
-  { path: 'calendar', loadComponent: pending, data: { title: 'calendar' } },
+  { path: 'calendar', loadComponent: () => import('./calendar/leave-calendar.component').then(m => m.LeaveCalendarComponent), data: { title: 'calendar' } },
   { path: 'reports', loadComponent: pending, data: { title: 'reports' } },
   { path: ':id/view', loadComponent: () => import('./components/leave-detail.component').then(m => m.LeaveDetailComponent), data: { title: 'details' } },
   { path: ':id/edit', loadComponent: () => import('./components/leave-form.component').then(m => m.LeaveFormComponent), data: { title: 'edit' } }

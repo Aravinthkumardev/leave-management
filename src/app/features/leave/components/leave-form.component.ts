@@ -48,11 +48,11 @@ export class LeaveFormComponent {
   }, {validators: leaveDateValidator()});
   readonly values = toSignal(this.form.valueChanges, { initialValue: this.form.getRawValue() });
   readonly year = computed(() => Number((this.values().startDate || this.today).slice(0, 4)));
-  readonly holidayState = toSignal(toObservable(this.year).pipe(switchMap(year => this.holidaysApi.get(year).pipe(
-    map(data => ({ year, data, loading: false, error: false })),
-    catchError(() => of({ year, data: [] as PublicHoliday[], loading: false, error: true })),
-    startWith({ year, data: [] as PublicHoliday[], loading: true, error: false })
-  ))), {initialValue: {year: 0, data: [] as PublicHoliday[], loading: true, error: false}});
+  readonly holidayState = toSignal(toObservable(this.year).pipe(switchMap(year => this.holidaysApi.getResult(year).pipe(
+    map(result => ({ year, data: result.data, demo: result.source === 'demo', loading: false, error: false })),
+    catchError(() => of({ year, data: [] as PublicHoliday[], demo: false, loading: false, error: true })),
+    startWith({ year, data: [] as PublicHoliday[], demo: false, loading: true, error: false })
+  ))), {initialValue: {year: 0, data: [] as PublicHoliday[], demo: false, loading: true, error: false}});
   readonly employeeOptions = computed(() => this.employees().filter(e => this.auth.canManage(e)));
   readonly isTeamRecord = computed(() => this.team || (!!this.record() && this.record()!.employeeId !== this.auth.user().id));
   readonly selectedName = computed(() => this.employees().find(e => e.id === this.values().employeeId)?.name ?? this.auth.user().name);

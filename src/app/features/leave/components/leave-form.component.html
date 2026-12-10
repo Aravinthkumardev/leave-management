@@ -29,6 +29,7 @@
         <div class="panel"><small>{{ 'available' | translate }}</small><div class="text-2xl font-semibold">{{ balance()?.available ?? '—' }}</div></div>
       </div>
       @if (holidayState().loading) { <p role="status">{{ 'holidayLoading' | translate }}</p> }
+      @if (holidayState().demo) { <p role="status" style="color:var(--warning)">{{ 'holidayDemo' | translate }}</p> }
       @if (holidayState().error) { <p role="alert" style="color:var(--danger)">{{ 'holidayFailed' | translate }}</p> }
       @if (form.touched && form.invalid) {
         <p role="alert" style="color:var(--danger)">{{ (form.hasError('dateOrder') ? 'dateOrder' : form.hasError('pastDate') ? 'pastDate' : form.hasError('crossYear') ? 'crossYear' : form.hasError('halfDayRange') ? 'halfDayRange' : 'requiredFields') | translate }}</p>

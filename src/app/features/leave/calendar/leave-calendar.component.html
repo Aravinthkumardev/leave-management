@@ -1,0 +1,13 @@
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5"><h1 class="text-2xl font-semibold">{{ 'calendar' | translate }}</h1><div class="flex gap-2"><button type="button" (click)="move(-1)">{{ 'previous' | translate }}</button><button type="button" (click)="reset()">{{ 'today' | translate }}</button><button type="button" (click)="move(1)">{{ 'next' | translate }}</button></div></div>
+@if(loading()){<p class="panel" role="status">{{ 'loading' | translate }}</p>}
+@else if(error()){<p class="panel" role="alert">{{ error() | translate }}</p>}
+@else{
+<section class="panel mb-4"><h2 class="font-semibold text-lg mb-4">{{ title() }}</h2><div class="overflow-x-auto"><div class="calendar-grid">
+@for(day of weekdays();track $index){<div class="weekday">{{ day }}</div>}
+@for(cell of cells();track cell.date){<div class="day" [class.outside]="!cell.inside">@if(cell.inside){<strong>{{ cell.day }}</strong>
+@for(h of cell.holidays;track h.name){<div class="holiday" dir="auto">{{ h.name }}</div>}
+@for(l of cell.leaves;track l.id){<a class="entry" [attr.data-status]="l.status" [routerLink]="['/leave',l.id,'view']"><span dir="auto">{{ name(l.employeeId) }}</span><small>{{ ('type.'+l.leaveTypeId) | translate }} · {{ l.status | translate }}</small></a>}
+}</div>}
+</div></div></section>
+<app-holiday-display [holidays]="monthHolidays()" [loading]="holidayState().loading" [error]="holidayState().error" [demo]="holidayState().demo" />
+}

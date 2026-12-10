@@ -87,5 +87,8 @@
   "used": "Used",
   "utilization": "Utilization",
   "year": "Year",
-  "employeeId": "Employee ID"
+  "employeeId": "Employee ID",
+  "publicHolidays": "Public holidays",
+  "today": "Today",
+  "holidayDemo": "Live holidays unavailable. Using a limited demo company holiday calendar (India)."
 }
