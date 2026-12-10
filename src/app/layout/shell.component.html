@@ -18,9 +18,9 @@
       <button class="menu" type="button" [attr.aria-expanded]="mobileOpen()" [attr.aria-label]="'navigation' | translate" (click)="mobileOpen.set(!mobileOpen())">☰</button>
       <div class="top-title">{{ 'workspace' | translate }}</div>
       <div class="controls">
-        <label><span class="sr-only">{{ 'language' | translate }}</span><select [value]="language()" (change)="setLanguage($any($event.target).value)"><option value="en">English</option><option value="ta">தமிழ்</option></select></label>
+        <label><span class="sr-only">{{ 'language' | translate }}</span><select [value]="language()" (change)="setLanguage(selectValue($event))"><option value="en">English</option><option value="ar" lang="ar">العربية</option></select></label>
         <button type="button" (click)="theme.toggle()" [attr.aria-label]="'theme' | translate">{{ theme.theme() === 'light' ? '☾' : '☀' }}</button>
-        <label><span class="sr-only">{{ 'user' | translate }}</span><select [value]="auth.user().id" (change)="selectUser($any($event.target).value)">@for (user of users; track user.id) { <option [value]="user.id">{{ user.name }} · {{ user.role | translate }}</option> }</select></label>
+        <label><span class="sr-only">{{ 'user' | translate }}</span><select [value]="auth.user().id" (change)="selectUser(selectValue($event))">@for (user of users; track user.id) { <option [value]="user.id">{{ user.name }} · {{ user.role | translate }}</option> }</select></label>
       </div>
     </header>
     <main class="content"><router-outlet /></main>

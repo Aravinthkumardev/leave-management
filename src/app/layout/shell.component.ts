@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService, DEMO_USERS } from '../core/services/auth.service';
 import { ThemeService } from '../core/services/theme.service';
+import { LanguageService } from '../core/services/language.service';
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -14,9 +15,9 @@ export class ShellComponent {
   readonly theme = inject(ThemeService);
   readonly users = DEMO_USERS;
   private readonly router = inject(Router);
-  private readonly translate = inject(TranslateService);
+  readonly locale = inject(LanguageService);
   readonly mobileOpen = signal(false);
-  readonly language = signal(localStorage.getItem('leave-language') === 'ta' ? 'ta' : 'en');
+  readonly language = this.locale.language;
   readonly links = [
     { path: 'dashboard', label: 'dashboard', icon: '▦', manager: false },
     { path: 'my', label: 'myLeave', icon: '▤', manager: false },
@@ -26,11 +27,7 @@ export class ShellComponent {
     { path: 'calendar', label: 'calendar', icon: '▣', manager: false },
     { path: 'reports', label: 'reports', icon: '▥', manager: false }
   ];
-  constructor() { this.setLanguage(this.language()); }
   selectUser(id: string): void { this.auth.select(Number(id)); void this.router.navigateByUrl('/leave/dashboard'); }
-  setLanguage(lang: string): void {
-    this.language.set(lang === 'ta' ? 'ta' : 'en');
-    this.translate.use(this.language()).subscribe();
-    localStorage.setItem('leave-language', this.language());
-  }
+  selectValue(event: Event): string { return (event.target as HTMLSelectElement).value; }
+  setLanguage(lang: string): void { this.locale.setLanguage(lang); }
 }
