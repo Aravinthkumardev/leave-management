@@ -117,6 +117,10 @@ LanguageService selects English or Arabic with ngx-translate, updates the docume
 - Search, filtering and pagination are client-side over the small mock data set; a real HRMS should use server pagination and authorization.
 - The project uses Tailwind CSS 3.x with Angular 19. Highcharts is used for evaluation; a commercial deployment must review its licensing.
 
+## Read-only API diagnostics
+
+With both servers running, execute `npm run check:api` to check the four mock collections through both port 3000 and the Angular proxy on port 4200. A failure exits with a non-zero status and identifies the failing endpoint. This check does not change records.
+
 ## Build and unit tests
 
 ```bash
@@ -124,7 +128,7 @@ npm run build
 npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-If Chrome is not located automatically, set CHROME_BIN to an installed Chrome/Chromium binary. Unit tests cover duration, holidays/weekends, half days, overlap, balance, role permissions, reusable pagination and HTTP service success/error handling. Tests are authored; run the commands above to verify in the target environment.
+If Chrome is not located automatically, set CHROME_BIN to an installed Chrome/Chromium binary. Unit tests cover duration, holidays/weekends, half days, overlap, balance, role permissions, reusable pagination and HTTP service success/error handling, and service-level authorization, duration recalculation and overlap prevention. Tests are authored; run the commands above to verify in the target environment.
 
 ## Manual verification and screenshots
 

@@ -10,8 +10,7 @@ import { LanguageService } from '../../../core/services/language.service';
 import { LeaveService } from '../services/leave.service';
 import { PublicHolidayService } from '../services/public-holiday.service';
 import { HolidayDisplayComponent } from '../../../shared/components/holiday-display.component';
-import { LeaveStatusComponent } from '../../../shared/components/leave-status.component';
-@Component({imports:[RouterLink,TranslatePipe,HolidayDisplayComponent,LeaveStatusComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-calendar.component.html',styleUrl:'./leave-calendar.component.css'})
+@Component({imports:[RouterLink,TranslatePipe,HolidayDisplayComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-calendar.component.html',styleUrl:'./leave-calendar.component.css'})
 export class LeaveCalendarComponent {
  private readonly auth=inject(AuthService);private readonly directory=inject(EmployeeService);private readonly api=inject(LeaveService);private readonly holidayApi=inject(PublicHolidayService);private readonly locale=inject(LanguageService);
  readonly month=signal(new Date(Date.UTC(new Date().getFullYear(),new Date().getMonth(),1)));

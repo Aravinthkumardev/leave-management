@@ -6,18 +6,19 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Employee, LeaveApplication } from '../../../core/models/leave.model';
 import { AuthService } from '../../../core/services/auth.service';
 import { EmployeeService } from '../../../core/services/employee.service';
+import { LeaveStatusComponent } from '../../../shared/components/leave-status.component';
 import { LeaveService } from '../services/leave.service';
 @Component({
-  imports:[RouterLink,TranslatePipe],changeDetection:ChangeDetectionStrategy.OnPush,
+  imports:[RouterLink,TranslatePipe,LeaveStatusComponent],changeDetection:ChangeDetectionStrategy.OnPush,
   template:`<h1 class="text-2xl font-semibold mb-5">{{ 'details' | translate }}</h1>
   @if (loading()) {<p class="panel">{{ 'loading' | translate }}</p>}
   @else if(error()) {<p class="panel" role="alert">{{ error() | translate }}</p>}
   @else {
     @if (record(); as leave) {
     <section class="panel max-w-3xl">
-      <div class="flex justify-between gap-3 mb-5"><h2 class="text-xl font-semibold">{{ ('type.'+leave.leaveTypeId) | translate }}</h2><strong>{{ leave.status | translate }}</strong></div>
+      <div class="flex justify-between gap-3 mb-5"><h2 class="text-xl font-semibold">{{ ('type.'+leave.leaveTypeId) | translate }}</h2><app-leave-status [status]="leave.status" /></div>
       <dl class="grid sm:grid-cols-2 gap-5">
-        <div><dt>{{ 'employee' | translate }}</dt><dd>{{ name(leave.employeeId) }}</dd></div>
+        <div><dt>{{ 'employee' | translate }}</dt><dd dir="auto">{{ name(leave.employeeId) }} · #{{ leave.employeeId }}</dd></div>
         <div><dt>{{ 'duration' | translate }}</dt><dd>{{ leave.days }} · {{ (leave.durationType === 'half' ? 'halfDay' : 'fullDay') | translate }}</dd></div>
         <div><dt>{{ 'startDate' | translate }}</dt><dd>{{ leave.startDate }}</dd></div>
         <div><dt>{{ 'endDate' | translate }}</dt><dd>{{ leave.endDate }}</dd></div>
@@ -25,7 +26,7 @@ import { LeaveService } from '../services/leave.service';
         <div><dt>{{ 'approver' | translate }}</dt><dd>{{ leave.approverId ? name(leave.approverId) : '—' }}</dd></div>
         <div><dt>{{ 'decisionDate' | translate }}</dt><dd>{{ leave.decidedDate?.slice(0,10) || '—' }}</dd></div>
         <div><dt>{{ 'comments' | translate }}</dt><dd>{{ leave.comments || '—' }}</dd></div>
-        <div class="sm:col-span-2"><dt>{{ 'reason' | translate }}</dt><dd class="whitespace-pre-wrap">{{ leave.reason }}</dd></div>
+        <div class="sm:col-span-2"><dt>{{ 'reason' | translate }}</dt><dd class="whitespace-pre-wrap" dir="auto">{{ leave.reason }}</dd></div>
       </dl>
       <div class="flex justify-end gap-3 mt-6">
         <a class="px-4 py-2" [routerLink]="own() ? '/leave/my' : '/leave/team'">{{ 'back' | translate }}</a>

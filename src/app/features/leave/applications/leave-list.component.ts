@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -15,7 +15,7 @@ import { PaginationComponent } from '../../../shared/components/pagination.compo
 import { ViewMode, ViewToggleComponent } from '../../../shared/components/view-toggle.component';
 import { LeaveFilterComponent, createLeaveFilters } from '../../../shared/components/leave-filter.component';
 import { ConfirmationComponent } from '../../../shared/components/confirmation.component';
-@Component({imports:[LeaveFilterComponent,NgTemplateOutlet,ReactiveFormsModule,RouterLink,TranslatePipe,LeaveStatusComponent,PaginationComponent,ViewToggleComponent,ConfirmationComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-list.component.html',styleUrl:'./leave-list.component.css'})
+@Component({imports:[LeaveFilterComponent,NgTemplateOutlet,RouterLink,TranslatePipe,LeaveStatusComponent,PaginationComponent,ViewToggleComponent,ConfirmationComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-list.component.html',styleUrl:'./leave-list.component.css'})
 export class LeaveListComponent{
  private readonly destroyRef=inject(DestroyRef);private readonly auth=inject(AuthService);private readonly api=inject(LeaveService);private readonly directory=inject(EmployeeService);private readonly actions=inject(LeaveActionsService);
  readonly team=inject(ActivatedRoute).snapshot.data['team']===true;

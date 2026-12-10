@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "api": "node scripts/start-api.cjs"
+    "api": "node scripts/start-api.cjs",
+    "check:api": "node scripts/check-api.cjs"
   },
   "private": true,
   "dependencies": {

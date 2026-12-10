@@ -12,7 +12,7 @@ export class LeaveRequestService {
  save(draft:LeaveDraft,id?:number):Observable<LeaveApplication>{
   const actor=this.auth.user().id;
   const fail=(key:string)=>throwError(()=>new Error(key));
-  if(!draft.reason.trim()||draft.reason.length>500||!draft.startDate||!draft.endDate)return fail('requiredFields');
+  if(!['full','half'].includes(draft.durationType)||!draft.reason.trim()||draft.reason.length>500||!draft.startDate||!draft.endDate)return fail('requiredFields');
   if(draft.endDate<draft.startDate)return fail('dateOrder');
   if(draft.startDate<localToday())return fail('pastDate');
   if(draft.startDate.slice(0,4)!==draft.endDate.slice(0,4))return fail('crossYear');

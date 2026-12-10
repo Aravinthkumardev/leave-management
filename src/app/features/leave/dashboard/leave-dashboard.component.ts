@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -14,7 +14,7 @@ import { StatCardComponent } from '../../../shared/components/stat-card.componen
 import { ChartPoint, LeaveChartComponent } from '../../../shared/components/leave-chart.component';
 import { LeaveStatusComponent } from '../../../shared/components/leave-status.component';
 import { PaginationComponent } from '../../../shared/components/pagination.component';
-@Component({imports:[LeaveFilterComponent,ReactiveFormsModule,RouterLink,TranslatePipe,StatCardComponent,LeaveChartComponent,LeaveStatusComponent,PaginationComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-dashboard.component.html',styles:['th,td{text-align:start;padding:12px;border-bottom:1px solid var(--border)}th{color:var(--text-secondary);background:var(--background);white-space:nowrap}']})
+@Component({imports:[LeaveFilterComponent,RouterLink,TranslatePipe,StatCardComponent,LeaveChartComponent,LeaveStatusComponent,PaginationComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-dashboard.component.html',styles:['th,td{text-align:start;padding:12px;border-bottom:1px solid var(--border)}th{color:var(--text-secondary);background:var(--background);white-space:nowrap}']})
 export class LeaveDashboardComponent {
  readonly auth=inject(AuthService);private readonly locale=inject(LanguageService);private readonly dashboard=inject(DashboardService);private readonly reports=inject(ReportService);
  readonly report=inject(ActivatedRoute).snapshot.data['report']===true;
