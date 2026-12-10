@@ -1,0 +1,21 @@
+<h1 class="text-2xl font-semibold mb-5">{{ (team?'teamBalance':'myBalance') | translate }}</h1>
+<section class="panel mb-4"><form [formGroup]="filters" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+<label class="grid gap-1">{{ 'year' | translate }}<select formControlName="year">@for(y of years;track y){<option [ngValue]="y">{{ y }}</option>}</select></label>
+<label class="grid gap-1">{{ 'leaveType' | translate }}<select formControlName="type"><option value="">{{ 'all' | translate }}</option>@for(t of types();track t.id){<option [value]="t.id">{{ ('type.'+t.id) | translate }}</option>}</select></label>
+@if(team){
+<label class="grid gap-1">{{ 'department' | translate }}<select formControlName="department"><option value="">{{ 'all' | translate }}</option>@for(d of departments();track d.id){<option [value]="d.id">{{ d.name }}</option>}</select></label>
+<label class="grid gap-1">{{ 'employee' | translate }}<select formControlName="employee"><option value="">{{ 'all' | translate }}</option>@for(e of scoped();track e.id){<option [value]="e.id">{{ e.name }}</option>}</select></label>
+}
+</form></section>
+<div class="flex justify-between items-center mb-4"><span>{{ filtered().length }} {{ 'records' | translate }}</span><app-view-toggle [mode]="mode()" (change)="mode.set($event)" /></div>
+@if(loading()){<p class="panel" role="status">{{ 'loading' | translate }}</p>}
+@else if(error()){<p class="panel" role="alert">{{ error() | translate }}</p>}
+@else if(!filtered().length){<p class="panel">{{ 'empty' | translate }}</p>}
+@else{
+@if(mode()==='cards'){
+<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">@for(b of rows();track b.employeeId+'-'+b.leaveTypeId){<div>@if(team){<p class="font-semibold mb-2">{{ name(b.employeeId) }} · #{{ b.employeeId }}</p>}<app-balance-card [balance]="b" /></div>}</div>
+}@else{
+<div class="panel overflow-x-auto p-0"><table class="w-full text-sm"><thead><tr>@if(team){<th>{{ 'employee' | translate }}</th><th>{{ 'employeeId' | translate }}</th>}<th>{{ 'leaveType' | translate }}</th><th>{{ 'allocated' | translate }}</th><th>{{ 'used' | translate }}</th><th>{{ 'pending' | translate }}</th><th>{{ 'available' | translate }}</th></tr></thead><tbody>@for(b of rows();track b.employeeId+'-'+b.leaveTypeId){<tr>@if(team){<td>{{ name(b.employeeId) }}</td><td>{{ b.employeeId }}</td>}<td>{{ ('type.'+b.leaveTypeId) | translate }}</td><td>{{ b.allocated }}</td><td>{{ b.used }}</td><td>{{ b.pending }}</td><td>{{ b.available }}</td></tr>}</tbody></table></div>
+}
+<app-pagination [total]="filtered().length" [page]="currentPage()" [size]="size" (pageChange)="page.set($event)" />
+}

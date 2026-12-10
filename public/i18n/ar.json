@@ -82,5 +82,10 @@
   "reject": "رفض",
   "cancel": "إلغاء الطلب",
   "confirm": "تأكيد",
-  "confirmAction": "هل أنت متأكد من المتابعة؟"
+  "confirmAction": "هل أنت متأكد من المتابعة؟",
+  "allocated": "المخصص",
+  "used": "المستخدم",
+  "utilization": "نسبة الاستخدام",
+  "year": "السنة",
+  "employeeId": "رقم الموظف"
 }

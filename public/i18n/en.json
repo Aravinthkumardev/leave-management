@@ -82,5 +82,10 @@
   "reject": "Reject",
   "cancel": "Cancel request",
   "confirm": "Confirm",
-  "confirmAction": "Are you sure you want to continue?"
+  "confirmAction": "Are you sure you want to continue?",
+  "allocated": "Allocated",
+  "used": "Used",
+  "utilization": "Utilization",
+  "year": "Year",
+  "employeeId": "Employee ID"
 }
