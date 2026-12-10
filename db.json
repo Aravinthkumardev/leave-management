@@ -1,0 +1,96 @@
+{
+  "departments": [
+    {
+      "id": 1,
+      "name": "Engineering"
+    },
+    {
+      "id": 2,
+      "name": "Human Resources"
+    },
+    {
+      "id": 3,
+      "name": "Finance"
+    }
+  ],
+  "employees": [
+    {
+      "id": 1,
+      "name": "Asha Rao",
+      "departmentId": 1,
+      "role": "employee",
+      "managerId": 2
+    },
+    {
+      "id": 2,
+      "name": "Rahul Menon",
+      "departmentId": 1,
+      "role": "manager"
+    },
+    {
+      "id": 3,
+      "name": "Meera Shah",
+      "departmentId": 1,
+      "role": "employee",
+      "managerId": 2
+    },
+    {
+      "id": 4,
+      "name": "Nikhil Kumar",
+      "departmentId": 2,
+      "role": "admin"
+    },
+    {
+      "id": 5,
+      "name": "Priya Das",
+      "departmentId": 3,
+      "role": "employee"
+    }
+  ],
+  "leaveTypes": [
+    {
+      "id": 1,
+      "name": "Annual leave",
+      "allocation": 20
+    },
+    {
+      "id": 2,
+      "name": "Sick leave",
+      "allocation": 10
+    },
+    {
+      "id": 3,
+      "name": "Casual leave",
+      "allocation": 8
+    }
+  ],
+  "leaves": [
+    {
+      "id": 1,
+      "employeeId": 1,
+      "leaveTypeId": 1,
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-22",
+      "durationType": "full",
+      "days": 2,
+      "reason": "Family event",
+      "status": "pending",
+      "appliedDate": "2026-12-10"
+    },
+    {
+      "id": 2,
+      "employeeId": 3,
+      "leaveTypeId": 2,
+      "startDate": "2026-11-23",
+      "endDate": "2026-11-23",
+      "durationType": "full",
+      "days": 1,
+      "reason": "Medical appointment",
+      "status": "approved",
+      "appliedDate": "2026-11-20",
+      "approverId": 2,
+      "decidedDate": "2026-11-21",
+      "comments": "Approved"
+    }
+  ]
+}
