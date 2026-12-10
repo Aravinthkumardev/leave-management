@@ -12,7 +12,8 @@ import { LeaveService } from '../services/leave.service';
   template:`<h1 class="text-2xl font-semibold mb-5">{{ 'details' | translate }}</h1>
   @if (loading()) {<p class="panel">{{ 'loading' | translate }}</p>}
   @else if(error()) {<p class="panel" role="alert">{{ error() | translate }}</p>}
-  @else if(record(); as leave) {
+  @else {
+    @if (record(); as leave) {
     <section class="panel max-w-3xl">
       <div class="flex justify-between gap-3 mb-5"><h2 class="text-xl font-semibold">{{ ('type.'+leave.leaveTypeId) | translate }}</h2><strong>{{ leave.status | translate }}</strong></div>
       <dl class="grid sm:grid-cols-2 gap-5">
@@ -31,6 +32,7 @@ import { LeaveService } from '../services/leave.service';
         @if (leave.status === 'pending') {<a class="primary" [routerLink]="['/leave',leave.id,'edit']">{{ 'edit' | translate }}</a>}
       </div>
     </section>
+    }
   }`,
   styles:['dt{color:var(--text-secondary);font-size:.85rem;margin-bottom:.35rem}dd{font-weight:500;overflow-wrap:anywhere}']
 })
