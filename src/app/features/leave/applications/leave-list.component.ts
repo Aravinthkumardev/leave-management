@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -17,7 +17,7 @@ import { LeaveFilterComponent, createLeaveFilters } from '../../../shared/compon
 import { ConfirmationComponent } from '../../../shared/components/confirmation.component';
 @Component({imports:[LeaveFilterComponent,NgTemplateOutlet,ReactiveFormsModule,RouterLink,TranslatePipe,LeaveStatusComponent,PaginationComponent,ViewToggleComponent,ConfirmationComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-list.component.html',styleUrl:'./leave-list.component.css'})
 export class LeaveListComponent{
- private readonly auth=inject(AuthService);private readonly api=inject(LeaveService);private readonly directory=inject(EmployeeService);private readonly actions=inject(LeaveActionsService);
+ private readonly destroyRef=inject(DestroyRef);private readonly auth=inject(AuthService);private readonly api=inject(LeaveService);private readonly directory=inject(EmployeeService);private readonly actions=inject(LeaveActionsService);
  readonly team=inject(ActivatedRoute).snapshot.data['team']===true;
  readonly leaves=signal<LeaveApplication[]>([]);readonly employees=signal<Employee[]>([]);readonly departments=signal<Department[]>([]);readonly types=signal<LeaveType[]>([]);
  readonly loading=signal(true);readonly error=signal('');readonly actionError=signal('');readonly busy=signal(false);
@@ -40,6 +40,6 @@ export class LeaveListComponent{
  department(id:number):string{const dept=this.employees().find(e=>e.id===id)?.departmentId;return dept?'departmentNames.'+dept:'—';}
  ask(id:number,action:LeaveAction){this.selected.set({id,action});}
  confirm(comments:string){const selected=this.selected();if(!selected||this.busy())return;this.selected.set(null);this.busy.set(true);this.actionError.set('');
- this.actions.changeStatus(selected.id,selected.action,comments).pipe(finalize(()=>this.busy.set(false))).subscribe({error:()=>this.actionError.set('saveFailed')});}
+ this.actions.changeStatus(selected.id,selected.action,comments).pipe(takeUntilDestroyed(this.destroyRef),finalize(()=>this.busy.set(false))).subscribe({error:()=>this.actionError.set('saveFailed')});}
  reset(){this.filters.reset();}
 }

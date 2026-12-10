@@ -13,9 +13,9 @@
 @else if(!filtered().length){<p class="panel">{{ 'empty' | translate }}</p>}
 @else{
 @if(mode()==='cards'){
-<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">@for(b of rows();track b.employeeId+'-'+b.leaveTypeId){<div>@if(team){<p class="font-semibold mb-2">{{ name(b.employeeId) }} · #{{ b.employeeId }}</p>}<app-balance-card [balance]="b" /></div>}</div>
+<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">@for(b of rows();track b.employeeId+'-'+b.leaveTypeId){<div>@if(team){<button type="button" class="font-semibold mb-2" (click)="selectEmployee(b.employeeId)">{{ name(b.employeeId) }} · #{{ b.employeeId }}</button>}<app-balance-card [balance]="b" /></div>}</div>
 }@else{
-<div class="panel overflow-x-auto p-0"><table class="w-full text-sm"><thead><tr>@if(team){<th>{{ 'employee' | translate }}</th><th>{{ 'employeeId' | translate }}</th>}<th>{{ 'leaveType' | translate }}</th><th>{{ 'allocated' | translate }}</th><th>{{ 'used' | translate }}</th><th>{{ 'pending' | translate }}</th><th>{{ 'available' | translate }}</th></tr></thead><tbody>@for(b of rows();track b.employeeId+'-'+b.leaveTypeId){<tr>@if(team){<td>{{ name(b.employeeId) }}</td><td>{{ b.employeeId }}</td>}<td>{{ ('type.'+b.leaveTypeId) | translate }}</td><td>{{ b.allocated }}</td><td>{{ b.used }}</td><td>{{ b.pending }}</td><td>{{ b.available }}</td></tr>}</tbody></table></div>
+<div class="panel overflow-x-auto p-0"><table class="w-full text-sm"><thead><tr>@if(team){<th>{{ 'employee' | translate }}</th><th>{{ 'employeeId' | translate }}</th>}<th>{{ 'leaveType' | translate }}</th><th>{{ 'allocated' | translate }}</th><th>{{ 'used' | translate }}</th><th>{{ 'pending' | translate }}</th><th>{{ 'available' | translate }}</th></tr></thead><tbody>@for(b of rows();track b.employeeId+'-'+b.leaveTypeId){<tr>@if(team){<td><button type="button" (click)="selectEmployee(b.employeeId)">{{ name(b.employeeId) }}</button></td><td>{{ b.employeeId }}</td>}<td>{{ ('type.'+b.leaveTypeId) | translate }}</td><td>{{ b.allocated }}</td><td>{{ b.used }}</td><td>{{ b.pending }}</td><td>{{ b.available }}</td></tr>}</tbody></table></div>
 }
 <app-pagination [total]="filtered().length" [page]="currentPage()" [size]="size" (pageChange)="page.set($event)" />
 }

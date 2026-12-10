@@ -20,9 +20,9 @@ export class LeaveChartComponent {
    const label=(key:string)=>String(this.translate.instant(key));
    const chart=Highcharts.chart(target.nativeElement,{
     chart:{type:kind,backgroundColor:'transparent',height:265,style:{fontFamily:'inherit'},animation:false},
-    title:{text:undefined},credits:{enabled:false},legend:{enabled:false},colors:['var(--primary)'],
+    title:{text:''},credits:{enabled:false},legend:{enabled:false},colors:['var(--primary)'],
     xAxis:{categories:points.map(p=>p.translate?label(p.label):p.label),reversed:rtl,labels:{style:{color:'var(--text-secondary)'}},lineColor:'var(--border)',tickColor:'var(--border)'},
-    yAxis:{min:0,allowDecimals:false,opposite:rtl,title:{text:undefined},labels:{style:{color:'var(--text-secondary)'}},gridLineColor:'var(--border)'},
+    yAxis:{min:0,allowDecimals:false,opposite:rtl,title:{text:''},labels:{style:{color:'var(--text-secondary)'}},gridLineColor:'var(--border)'},
     tooltip:{backgroundColor:'var(--surface)',style:{color:'var(--text)'},headerFormat:'{point.key}<br/>',pointFormat:'{point.y}'},
     plotOptions:{series:{animation:false}},
     series:[{type:kind,name:label(this.title()),data:points.map(p=>p.value)}] as Highcharts.SeriesOptionsType[]

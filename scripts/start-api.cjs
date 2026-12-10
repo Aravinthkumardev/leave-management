@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const jsonServer = require('json-server');
+const root = path.resolve(__dirname, '..');
+const file = path.join(root, 'db.local.json');
+if (!fs.existsSync(file)) fs.copyFileSync(path.join(root, 'db.json'), file);
+const app = jsonServer.create();
+app.use(jsonServer.defaults());
+app.use(jsonServer.router(file));
+app.listen(3000, '127.0.0.1', () => console.log('Mock API: http://127.0.0.1:3000 (db.local.json)'));

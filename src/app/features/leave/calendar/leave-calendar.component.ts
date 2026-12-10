@@ -31,8 +31,9 @@ export class LeaveCalendarComponent {
   const month=this.month(),first=month.getUTCDay(),days=new Date(Date.UTC(this.year(),month.getUTCMonth()+1,0)).getUTCDate();
   return Array.from({length:Math.ceil((first+days)/7)*7},(_,i)=>{
    const day=i-first+1,inside=day>=1&&day<=days;
-   const date=new Date(Date.UTC(this.year(),month.getUTCMonth(),day)).toISOString().slice(0,10);
-   return {date,day,inside,holidays:inside?this.monthHolidays().filter(h=>h.date===date):[],leaves:inside?this.visible().filter(l=>l.startDate<=date&&l.endDate>=date):[]};
+   const calendarDate=new Date(Date.UTC(this.year(),month.getUTCMonth(),day));
+   const date=calendarDate.toISOString().slice(0,10),workingDay=calendarDate.getUTCDay()!==0&&calendarDate.getUTCDay()!==6&&!this.monthHolidays().some(h=>h.date===date);
+   return {date,day,inside,holidays:inside?this.monthHolidays().filter(h=>h.date===date):[],leaves:inside&&workingDay?this.visible().filter(l=>l.startDate<=date&&l.endDate>=date):[]};
   });
  });
  constructor(){combineLatest([this.api.applications$,this.directory.employees$]).pipe(takeUntilDestroyed()).subscribe({next:([leaves,employees])=>{this.applications.set(leaves);this.employees.set(employees);this.loading.set(false);},error:()=>{this.error.set('loadFailed');this.loading.set(false);}});}
