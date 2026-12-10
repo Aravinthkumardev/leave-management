@@ -1,0 +1,33 @@
+<div class="flex flex-wrap items-center justify-between gap-3 mb-5"><h1 class="text-2xl font-semibold">{{ (report?'reports':'dashboard') | translate }}</h1><a class="primary" routerLink="/leave/my/create">+ {{ 'apply' | translate }}</a></div>
+@if(report||auth.isManager()){
+<section class="panel mb-5"><form [formGroup]="filters" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+@if(auth.isManager()){<label class="grid gap-1">{{ 'scope' | translate }}<select formControlName="scope" (change)="changeScope()"><option value="own">{{ 'ownScope' | translate }}</option><option value="team">{{ 'teamScope' | translate }}</option></select></label>}
+@if(report){
+<label class="grid gap-1">{{ 'department' | translate }}<select formControlName="department"><option value="">{{ 'all' | translate }}</option>@for(d of data().departments;track d.id){<option [value]="d.id">{{ d.name }}</option>}</select></label>
+<label class="grid gap-1">{{ 'employee' | translate }}<select formControlName="employee"><option value="">{{ 'all' | translate }}</option>@for(e of scoped();track e.id){<option [value]="e.id">{{ e.name }}</option>}</select></label>
+<label class="grid gap-1">{{ 'leaveType' | translate }}<select formControlName="type"><option value="">{{ 'all' | translate }}</option>@for(t of data().types;track t.id){<option [value]="t.id">{{ ('type.'+t.id) | translate }}</option>}</select></label>
+<label class="grid gap-1">{{ 'status' | translate }}<select formControlName="status"><option value="">{{ 'all' | translate }}</option>@for(s of ['pending','approved','rejected','cancelled'];track s){<option [value]="s">{{ s | translate }}</option>}</select></label>
+<label class="grid gap-1">{{ 'startDate' | translate }}<input type="date" formControlName="from"></label>
+<label class="grid gap-1">{{ 'endDate' | translate }}<input type="date" formControlName="to"></label>
+<div class="flex items-end"><button type="button" (click)="reset()">{{ 'reset' | translate }}</button></div>
+}
+</form></section>
+}
+@if(loading()){<p class="panel" role="status">{{ 'loading' | translate }}</p>}
+@else if(error()){<p class="panel" role="alert">{{ error() | translate }}</p>}
+@else{
+<div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 mb-5">@for(s of stats();track s.label){<app-stat-card [label]="s.label" [value]="s.value" [kind]="s.kind" />}</div>
+<p class="text-sm mb-4" style="color:var(--text-secondary)">{{ 'balanceYearNote' | translate }} {{ year }}</p>
+<div class="grid xl:grid-cols-2 gap-4 mb-5">
+<app-leave-chart title="monthlyTrend" [points]="monthly()" kind="line" />
+<app-leave-chart title="byType" [points]="byType()" />
+<app-leave-chart title="byStatus" [points]="byStatus()" />
+<app-leave-chart title="byDepartment" [points]="byDepartment()" kind="bar" />
+</div>
+<h2 class="text-lg font-semibold mb-3">{{ 'recentApplications' | translate }}</h2>
+@if(!filtered().length){<p class="panel">{{ 'empty' | translate }}</p>}
+@else{
+<div class="panel overflow-x-auto p-0"><table class="w-full text-sm"><thead><tr><th>{{ 'employee' | translate }}</th><th>{{ 'leaveType' | translate }}</th><th>{{ 'startDate' | translate }}</th><th>{{ 'endDate' | translate }}</th><th>{{ 'duration' | translate }}</th><th>{{ 'status' | translate }}</th><th>{{ 'actions' | translate }}</th></tr></thead><tbody>@for(l of rows();track l.id){<tr><td>{{ name(l.employeeId) }}</td><td>{{ ('type.'+l.leaveTypeId) | translate }}</td><td>{{ l.startDate }}</td><td>{{ l.endDate }}</td><td>{{ l.days }}</td><td><app-leave-status [status]="l.status" /></td><td><a style="color:var(--primary)" [routerLink]="['/leave',l.id,'view']">{{ 'view' | translate }}</a></td></tr>}</tbody></table></div>
+<app-pagination [total]="filtered().length" [page]="currentPage()" [size]="pageSize" (pageChange)="page.set($event)" />
+}
+}

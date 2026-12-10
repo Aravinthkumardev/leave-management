@@ -90,5 +90,17 @@
   "employeeId": "Employee ID",
   "publicHolidays": "Public holidays",
   "today": "Today",
-  "holidayDemo": "Live holidays unavailable. Using a limited demo company holiday calendar (India)."
+  "holidayDemo": "Live holidays unavailable. Using a limited demo company holiday calendar (India).",
+  "totalApplications": "Total applications",
+  "onLeave": "Employees on leave today",
+  "totalAvailable": "Total available balance",
+  "scope": "Data scope",
+  "ownScope": "My data",
+  "teamScope": "Team data",
+  "balanceYearNote": "Balance cards use annual allocations for",
+  "monthlyTrend": "Monthly leave trend",
+  "byType": "Leave by type",
+  "byStatus": "Leave by status",
+  "byDepartment": "Leave by department",
+  "recentApplications": "Leave applications"
 }
