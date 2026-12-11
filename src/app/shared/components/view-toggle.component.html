@@ -1,0 +1,1 @@
+<div class="flex flex-wrap gap-2"><button type="button" [attr.aria-pressed]="mode()==='table'" [class.primary]="mode()==='table'" (click)="change.emit('table')">{{ 'tableView' | translate }}</button><button type="button" [attr.aria-pressed]="mode()==='cards'" [class.primary]="mode()==='cards'" (click)="change.emit('cards')">{{ 'cardView' | translate }}</button></div>

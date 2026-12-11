@@ -6,7 +6,7 @@ import { LanguageService } from '../../core/services/language.service';
 import { ThemeService } from '../../core/services/theme.service';
 export interface ChartPoint {label:string;value:number;translate?:boolean;}
 @Component({selector:'app-leave-chart',imports:[TranslatePipe],changeDetection:ChangeDetectionStrategy.OnPush,
-template:`<section class="panel min-w-0 h-full"><h2 class="font-semibold mb-3">{{ title() | translate }}</h2>@if(points().length){<div #host class="w-full min-w-0" [attr.aria-label]="title() | translate" role="img"></div>}@else{<p class="py-12 text-center">{{ 'empty' | translate }}</p>}</section>`})
+templateUrl: './leave-chart.component.html'})
 export class LeaveChartComponent {
  readonly title=input.required<string>();readonly points=input.required<readonly ChartPoint[]>();readonly kind=input<'column'|'line'|'bar'>('column');
  private readonly host=viewChild<ElementRef<HTMLDivElement>>('host');
