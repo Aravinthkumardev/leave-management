@@ -6,35 +6,35 @@
   @else {
     <form [formGroup]="form" (ngSubmit)="save()" class="panel grid gap-5">
       @if (isTeamRecord() && !editing) {
-        <div><span class="block mb-2 font-medium">{{ 'employee' | translate }} *</span><app-employee-select [employees]="employeeOptions()" formControlName="employeeId" /></div>
-      } @else { <div><span class="block mb-1 font-medium">{{ 'employee' | translate }}</span><p>{{ selectedName() }}</p></div> }
-      <label class="grid gap-2">{{ 'leaveType' | translate }} *
+        <div class="field"><span class="field-label">{{ 'employee' | translate }}<span class="required-mark" aria-hidden="true">*</span></span><app-employee-select [employees]="employeeOptions()" formControlName="employeeId" /></div>
+      } @else { <div class="field"><span class="field-label">{{ 'employee' | translate }}</span><p class="rounded-lg border px-3 py-2" style="border-color:var(--border);background:var(--background)" dir="auto">{{ selectedName() }}</p></div> }
+      <label class="field"><span class="field-label">{{ 'leaveType' | translate }}<span class="required-mark" aria-hidden="true">*</span></span>
         <select formControlName="leaveTypeId"><option [ngValue]="null">{{ 'selectType' | translate }}</option>
           @for (type of types(); track type.id) { <option [ngValue]="type.id">{{ ('type.' + type.id) | translate }}</option> }
         </select>
       </label>
       <app-date-range-picker [start]="form.controls.startDate" [end]="form.controls.endDate" [min]="today" [required]="true" />
-      <fieldset class="grid gap-2"><legend class="font-medium mb-2">{{ 'duration' | translate }} *</legend>
+      <fieldset class="grid gap-2"><legend class="field-label mb-2">{{ 'duration' | translate }}<span class="required-mark" aria-hidden="true">*</span></legend>
         <div class="flex flex-wrap gap-4">
           <label class="flex gap-2 items-center"><input type="radio" formControlName="durationType" value="full" />{{ 'fullDay' | translate }}</label>
           <label class="flex gap-2 items-center"><input type="radio" formControlName="durationType" value="half" />{{ 'halfDay' | translate }}</label>
         </div>
       </fieldset>
-      <label class="grid gap-2">{{ 'reason' | translate }} *<textarea formControlName="reason" rows="4" maxlength="500"></textarea></label>
+      <label class="field"><span class="field-label">{{ 'reason' | translate }}<span class="required-mark" aria-hidden="true">*</span></span><textarea formControlName="reason" rows="4" maxlength="500" dir="auto"></textarea></label>
       <div class="grid gap-3 sm:grid-cols-2">
-        <div class="panel"><small>{{ 'requestedDays' | translate }}</small><div class="text-2xl font-semibold">{{ days() }}</div></div>
+        <div class="panel" style="background:var(--background)"><small>{{ 'requestedDays' | translate }}</small><div class="text-2xl font-semibold">{{ days() }}</div></div>
         <div class="panel"><small>{{ 'available' | translate }}</small><div class="text-2xl font-semibold">{{ balance()?.available ?? '—' }}</div></div>
       </div>
       @if (holidayState().loading) { <p role="status">{{ 'holidayLoading' | translate }}</p> }
       @if (holidayState().demo) { <p role="status" style="color:var(--warning)">{{ 'holidayDemo' | translate }}</p> }
-      @if (holidayState().error) { <p role="alert" style="color:var(--danger)">{{ 'holidayFailed' | translate }}</p> }
+      @if (holidayState().error) { <p class="field-message" role="alert" style="color:var(--danger)">{{ 'holidayFailed' | translate }}</p> }
       @if (form.touched && form.invalid) {
-        <p role="alert" style="color:var(--danger)">{{ (form.hasError('dateOrder') ? 'dateOrder' : form.hasError('pastDate') ? 'pastDate' : form.hasError('crossYear') ? 'crossYear' : form.hasError('halfDayRange') ? 'halfDayRange' : 'requiredFields') | translate }}</p>
+        <p class="field-message" role="alert" style="color:var(--danger)">{{ (form.hasError('dateOrder') ? 'dateOrder' : form.hasError('pastDate') ? 'pastDate' : form.hasError('crossYear') ? 'crossYear' : form.hasError('halfDayRange') ? 'halfDayRange' : 'requiredFields') | translate }}</p>
       }
-      @if (policyError()) { <p role="alert" style="color:var(--danger)">{{ policyError() | translate }}</p> }
-      @if (saveError()) { <p role="alert" style="color:var(--danger)">{{ saveError() | translate }}</p> }
-      <div class="flex justify-end gap-3">
-        <a class="px-4 py-3" [routerLink]="isTeamRecord() ? '/leave/team' : '/leave/my'">{{ 'back' | translate }}</a>
+      @if (policyError()) { <p class="field-message" role="alert" style="color:var(--danger)">{{ policyError() | translate }}</p> }
+      @if (saveError()) { <p class="field-message" role="alert" style="color:var(--danger)">{{ saveError() | translate }}</p> }
+      <div class="flex flex-wrap justify-end items-center gap-3">
+        <a class="secondary-button" [routerLink]="isTeamRecord() ? '/leave/team' : '/leave/my'">{{ 'back' | translate }}</a>
         <button type="submit" class="primary" [disabled]="saving() || holidayState().loading || holidayState().error || holidayState().year !== year()">{{ (saving() ? 'saving' : 'save') | translate }}</button>
       </div>
     </form>

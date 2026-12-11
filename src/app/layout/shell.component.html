@@ -1,4 +1,5 @@
 <div class="shell">
+  @if (mobileOpen()) { <button class="sidebar-backdrop" type="button" [attr.aria-label]="'navigation' | translate" (click)="mobileOpen.set(false)"></button> }
   <aside [class.open]="mobileOpen()" class="sidebar">
     <div class="brand"><span class="brand-icon">L</span><div><strong>LeaveFlow</strong><small>{{ 'workspace' | translate }}</small></div></div>
     <nav [attr.aria-label]="'navigation' | translate">

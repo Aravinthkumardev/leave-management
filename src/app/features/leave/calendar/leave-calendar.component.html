@@ -1,4 +1,4 @@
-<div class="flex flex-wrap items-center justify-between gap-3 mb-5"><h1 class="text-2xl font-semibold">{{ 'calendar' | translate }}</h1><div class="flex gap-2"><button type="button" (click)="move(-1)">{{ 'previous' | translate }}</button><button type="button" (click)="reset()">{{ 'today' | translate }}</button><button type="button" (click)="move(1)">{{ 'next' | translate }}</button></div></div>
+<div class="page-toolbar"><h1 class="text-2xl font-semibold">{{ 'calendar' | translate }}</h1><div class="flex flex-wrap gap-2"><button type="button" (click)="move(-1)">{{ 'previous' | translate }}</button><button type="button" (click)="reset()">{{ 'today' | translate }}</button><button type="button" (click)="move(1)">{{ 'next' | translate }}</button></div></div>
 @if(loading()){<p class="panel" role="status">{{ 'loading' | translate }}</p>}
 @else if(error()){<p class="panel" role="alert">{{ error() | translate }}</p>}
 @else{

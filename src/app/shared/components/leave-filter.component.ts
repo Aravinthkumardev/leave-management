@@ -10,18 +10,18 @@ export function createLeaveFilters(builder:FormBuilder,scope='own'){
 export type LeaveFilterForm=ReturnType<typeof createLeaveFilters>;
 
 @Component({selector:'app-leave-filter',imports:[ReactiveFormsModule,TranslatePipe,DateRangePickerComponent],changeDetection:ChangeDetectionStrategy.OnPush,
-template:`<section class="panel mb-4"><form [formGroup]="form()" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-@if(showScope()){<label class="grid gap-1">{{ 'scope' | translate }}<select formControlName="scope" (change)="scopeChange.emit()"><option value="own">{{ 'ownScope' | translate }}</option><option value="team">{{ 'teamScope' | translate }}</option></select></label>}
+template:`<section class="panel mb-4"><form [formGroup]="form()" class="field-grid">
+@if(showScope()){<label class="field"><span class="field-label">{{ 'scope' | translate }}</span><select formControlName="scope" (change)="scopeChange.emit()"><option value="own">{{ 'ownScope' | translate }}</option><option value="team">{{ 'teamScope' | translate }}</option></select></label>}
 @if(showFilters()){
-@if(showSearch()){<label class="grid gap-1">{{ 'search' | translate }}<input type="search" formControlName="search" [placeholder]="'search' | translate" /></label>}
-<label class="grid gap-1">{{ 'status' | translate }}<select formControlName="status"><option value="">{{ 'all' | translate }}</option>@for(s of ['pending','approved','rejected','cancelled'];track s){<option [value]="s">{{ s | translate }}</option>}</select></label>
-<label class="grid gap-1">{{ 'leaveType' | translate }}<select formControlName="type"><option value="">{{ 'all' | translate }}</option>@for(t of types();track t.id){<option [value]="t.id">{{ ('type.'+t.id) | translate }}</option>}</select></label>
+@if(showSearch()){<label class="field"><span class="field-label">{{ 'search' | translate }}</span><input type="search" formControlName="search" [placeholder]="'search' | translate" /></label>}
+<label class="field"><span class="field-label">{{ 'status' | translate }}</span><select formControlName="status"><option value="">{{ 'all' | translate }}</option>@for(s of ['pending','approved','rejected','cancelled'];track s){<option [value]="s">{{ s | translate }}</option>}</select></label>
+<label class="field"><span class="field-label">{{ 'leaveType' | translate }}</span><select formControlName="type"><option value="">{{ 'all' | translate }}</option>@for(t of types();track t.id){<option [value]="t.id">{{ ('type.'+t.id) | translate }}</option>}</select></label>
 @if(showPeople()){
-<label class="grid gap-1">{{ 'department' | translate }}<select formControlName="department"><option value="">{{ 'all' | translate }}</option>@for(d of departments();track d.id){<option [value]="d.id">{{ ('departmentNames.'+d.id) | translate }}</option>}</select></label>
-<label class="grid gap-1">{{ 'employee' | translate }}<select formControlName="employee"><option value="">{{ 'all' | translate }}</option>@for(e of employees();track e.id){<option [value]="e.id">{{ e.name }}</option>}</select></label>
+<label class="field"><span class="field-label">{{ 'department' | translate }}</span><select formControlName="department"><option value="">{{ 'all' | translate }}</option>@for(d of departments();track d.id){<option [value]="d.id">{{ ('departmentNames.'+d.id) | translate }}</option>}</select></label>
+<label class="field"><span class="field-label">{{ 'employee' | translate }}</span><select formControlName="employee"><option value="">{{ 'all' | translate }}</option>@for(e of employees();track e.id){<option [value]="e.id">{{ e.name }}</option>}</select></label>
 }
-<app-date-range-picker class="sm:col-span-2" [start]="form().controls.from" [end]="form().controls.to" />
-<div class="flex items-end"><button type="button" (click)="reset.emit()">{{ 'reset' | translate }}</button></div>
+<app-date-range-picker class="filter-dates" [start]="form().controls.from" [end]="form().controls.to" />
+<div class="filter-action"><button type="button" (click)="reset.emit()">{{ 'reset' | translate }}</button></div>
 }
 </form></section>`})
 export class LeaveFilterComponent {

@@ -4,9 +4,9 @@ import { TranslatePipe } from '@ngx-translate/core';
 @Component({
  selector:'app-date-range-picker', imports:[ReactiveFormsModule,TranslatePipe],
  changeDetection:ChangeDetectionStrategy.OnPush,
- template:`<div class="grid gap-3 sm:grid-cols-2">
- <label class="grid gap-1">{{ 'startDate' | translate }} @if(required()){<span aria-hidden="true">*</span>}<input type="date" [formControl]="start()" [attr.min]="min()||null" [attr.aria-required]="required()" /></label>
- <label class="grid gap-1">{{ 'endDate' | translate }} @if(required()){<span aria-hidden="true">*</span>}<input type="date" [formControl]="end()" [attr.min]="start().value||min()||null" [attr.aria-required]="required()" /></label>
+ template:`<div class="date-grid">
+ <label class="field"><span class="field-label">{{ 'startDate' | translate }}@if(required()){<span class="required-mark" aria-hidden="true">*</span>}</span><input type="date" [formControl]="start()" [attr.min]="min()||null" [attr.aria-required]="required()" /></label>
+ <label class="field"><span class="field-label">{{ 'endDate' | translate }}@if(required()){<span class="required-mark" aria-hidden="true">*</span>}</span><input type="date" [formControl]="end()" [attr.min]="start().value||min()||null" [attr.aria-required]="required()" /></label>
  </div>`
 })
 export class DateRangePickerComponent {
