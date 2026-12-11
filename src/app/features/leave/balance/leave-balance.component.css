@@ -1,0 +1,2 @@
+th,td{padding:12px;border-bottom:1px solid var(--border);text-align:start}
+th{background:var(--background);color:var(--text-secondary);white-space:nowrap}

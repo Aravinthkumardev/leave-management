@@ -8,10 +8,7 @@ import { Employee } from '../../core/models/leave.model';
   imports: [TranslatePipe],
   providers: [{provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => EmployeeSelectComponent), multi: true}],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<select class="w-full" [attr.aria-label]="'employee' | translate" [disabled]="disabled" [value]="value ?? ''" (change)="choose($event)" (blur)="touch()">
-    <option value="">{{ 'selectEmployee' | translate }}</option>
-    @for (employee of employees(); track employee.id) { <option [value]="employee.id">{{ employee.name }}</option> }
-  </select>`
+  templateUrl: './employee-select.component.html'
 })
 export class EmployeeSelectComponent implements ControlValueAccessor {
   readonly employees = input.required<readonly Employee[]>();

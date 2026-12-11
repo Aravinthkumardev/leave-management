@@ -11,7 +11,7 @@ import { LeaveBalanceService } from '../services/leave-balance.service';
 import { BalanceCardComponent } from '../../../shared/components/balance-card.component';
 import { PaginationComponent } from '../../../shared/components/pagination.component';
 import { ViewMode, ViewToggleComponent } from '../../../shared/components/view-toggle.component';
-@Component({imports:[ReactiveFormsModule,TranslatePipe,BalanceCardComponent,PaginationComponent,ViewToggleComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-balance.component.html',styles:['th,td{padding:12px;border-bottom:1px solid var(--border);text-align:start}th{background:var(--background);color:var(--text-secondary);white-space:nowrap}']})
+@Component({imports:[ReactiveFormsModule,TranslatePipe,BalanceCardComponent,PaginationComponent,ViewToggleComponent],changeDetection:ChangeDetectionStrategy.OnPush,templateUrl:'./leave-balance.component.html',styleUrl: './leave-balance.component.css'})
 export class LeaveBalanceComponent {
  private readonly auth=inject(AuthService);private readonly directory=inject(EmployeeService);private readonly api=inject(LeaveBalanceService);
  readonly team=inject(ActivatedRoute).snapshot.data['team']===true;

@@ -1,0 +1,4 @@
+<dialog #dialog class="panel m-auto text-start" (cancel)="close($event)">
+<h2 class="text-lg font-semibold mb-3">{{ title() | translate }}</h2><p class="mb-4">{{ 'confirmAction' | translate }}</p>
+@if (showComments()) {<label class="field mb-4"><span class="field-label">{{ 'comments' | translate }}</span><textarea [(ngModel)]="comments" rows="3" maxlength="500"></textarea></label>}
+<div class="action-row justify-end"><button type="button" (click)="cancel.emit()">{{ 'back' | translate }}</button><button type="button" class="primary" (click)="confirm.emit(comments.trim())">{{ 'confirm' | translate }}</button></div></dialog>

@@ -1,0 +1,2 @@
+dialog{color:var(--text);width:min(448px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog::backdrop{background:var(--overlay)}

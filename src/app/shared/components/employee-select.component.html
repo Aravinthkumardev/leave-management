@@ -1,0 +1,4 @@
+<select class="w-full" [attr.aria-label]="'employee' | translate" [disabled]="disabled" [value]="value ?? ''" (change)="choose($event)" (blur)="touch()">
+    <option value="">{{ 'selectEmployee' | translate }}</option>
+    @for (employee of employees(); track employee.id) { <option [value]="employee.id">{{ employee.name }}</option> }
+  </select>
