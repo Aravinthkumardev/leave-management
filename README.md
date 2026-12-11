@@ -137,3 +137,5 @@ See [docs/manual-test-checklist.md](docs/manual-test-checklist.md). Capture actu
 ## Limitations
 
 Production authentication, authorization enforcement on a server, real HR integrations, payroll, notifications, deployment and CI/CD are outside this exercise. Live public holiday coverage and browser behavior must be verified in the review environment. Use the incremental Git commit history to inspect implementation changes.
+
+![alt text](image.png)
