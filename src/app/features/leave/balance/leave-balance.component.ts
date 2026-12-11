@@ -31,5 +31,7 @@ export class LeaveBalanceComponent {
     .pipe(takeUntilDestroyed()).subscribe({next:([employees,departments,types,balances])=>{this.employees.set(employees);this.departments.set(departments);this.types.set(types);this.balances.set(balances);this.loading.set(false);},error:()=>{this.error.set('loadFailed');this.loading.set(false);}});
  }
  selectEmployee(id:number):void{this.filters.patchValue({employee:String(id)});this.mode.set('cards');}
- name(id:number):string{return this.employees().find(e=>e.id===id)?.name??String(id);}
+  readonly employeeNames = computed(() => Object.fromEntries(
+    this.employees().map(employee => [employee.id, employee.name])
+  ));
 }

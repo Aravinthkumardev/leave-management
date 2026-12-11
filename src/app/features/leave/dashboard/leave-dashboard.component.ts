@@ -42,5 +42,7 @@ export class LeaveDashboardComponent {
  }
  changeScope(){this.filters.patchValue({department:'',employee:''});}
  reset(){this.filters.reset({scope:this.auth.isManager()?'team':'own'});}
- name(id:number){return this.data().employees.find(e=>e.id===id)?.name??String(id);}
+  readonly employeeNames = computed(() => Object.fromEntries(
+    this.data().employees.map(employee => [employee.id, employee.name])
+  ));
 }

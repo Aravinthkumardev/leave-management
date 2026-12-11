@@ -6,7 +6,7 @@
 @for(day of weekdays();track $index){<div class="weekday">{{ day }}</div>}
 @for(cell of cells();track cell.date){<div class="day" [class.outside]="!cell.inside">@if(cell.inside){<strong>{{ cell.day }}</strong>
 @for(h of cell.holidays;track h.name){<div class="holiday" dir="auto">{{ h.name }}</div>}
-@for(l of cell.leaves;track l.id){<a class="entry" [attr.data-status]="l.status" [routerLink]="['/leave',l.id,'view']"><span dir="auto">{{ name(l.employeeId) }}</span><small>{{ ('type.'+l.leaveTypeId) | translate }} · {{ l.status | translate }}</small></a>}
+@for(l of cell.leaves;track l.id){<a class="entry" [attr.data-status]="l.status" [routerLink]="['/leave',l.id,'view']"><span dir="auto">{{ employeeNames()[l.employeeId] ?? l.employeeId }}</span><small>{{ ('type.'+l.leaveTypeId) | translate }} · {{ l.status | translate }}</small></a>}
 }</div>}
 </div></div></section>
 <app-holiday-display [holidays]="monthHolidays()" [loading]="holidayState().loading" [error]="holidayState().error" [demo]="holidayState().demo" />

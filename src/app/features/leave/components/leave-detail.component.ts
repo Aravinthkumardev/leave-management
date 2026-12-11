@@ -29,5 +29,7 @@ export class LeaveDetailComponent {
       error:()=>{this.error.set('loadFailed');this.loading.set(false);}
     });
   }
-  name(id:number):string{return this.employees().find(e=>e.id===id)?.name??String(id);}
+  readonly employeeNames = computed(() => Object.fromEntries(
+    this.employees().map(employee => [employee.id, employee.name])
+  ));
 }
