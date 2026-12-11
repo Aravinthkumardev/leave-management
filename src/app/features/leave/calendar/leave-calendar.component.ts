@@ -38,7 +38,7 @@ export class LeaveCalendarComponent {
  constructor(){combineLatest([this.api.applications$,this.directory.employees$]).pipe(takeUntilDestroyed()).subscribe({next:([leaves,employees])=>{this.applications.set(leaves);this.employees.set(employees);this.loading.set(false);},error:()=>{this.error.set('loadFailed');this.loading.set(false);}});}
  move(delta:number){this.month.update(m=>new Date(Date.UTC(m.getUTCFullYear(),m.getUTCMonth()+delta,1)));}
  reset(){const now=new Date();this.month.set(new Date(Date.UTC(now.getFullYear(),now.getMonth(),1)));}
-  readonly employeeNames = computed(() => Object.fromEntries(
+  readonly employeeNames = computed<Partial<Record<number, string>>>(() => Object.fromEntries(
     this.employees().map(employee => [employee.id, employee.name])
   ));
 }

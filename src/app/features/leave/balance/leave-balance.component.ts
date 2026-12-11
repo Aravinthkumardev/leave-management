@@ -31,7 +31,7 @@ export class LeaveBalanceComponent {
     .pipe(takeUntilDestroyed()).subscribe({next:([employees,departments,types,balances])=>{this.employees.set(employees);this.departments.set(departments);this.types.set(types);this.balances.set(balances);this.loading.set(false);},error:()=>{this.error.set('loadFailed');this.loading.set(false);}});
  }
  selectEmployee(id:number):void{this.filters.patchValue({employee:String(id)});this.mode.set('cards');}
-  readonly employeeNames = computed(() => Object.fromEntries(
+  readonly employeeNames = computed<Partial<Record<number, string>>>(() => Object.fromEntries(
     this.employees().map(employee => [employee.id, employee.name])
   ));
 }

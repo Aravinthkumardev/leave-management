@@ -29,7 +29,7 @@ export class LeaveDetailComponent {
       error:()=>{this.error.set('loadFailed');this.loading.set(false);}
     });
   }
-  readonly employeeNames = computed(() => Object.fromEntries(
+  readonly employeeNames = computed<Partial<Record<number, string>>>(() => Object.fromEntries(
     this.employees().map(employee => [employee.id, employee.name])
   ));
 }

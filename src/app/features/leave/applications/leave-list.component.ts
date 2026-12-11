@@ -36,10 +36,10 @@ export class LeaveListComponent{
    this.filters.valueChanges.pipe(takeUntilDestroyed()).subscribe(()=>this.page.set(1));
    combineLatest([this.api.applications$,this.directory.employees$,this.directory.departments$,this.directory.leaveTypes$]).pipe(takeUntilDestroyed()).subscribe({next:([leaves,employees,departments,types])=>{this.leaves.set(leaves);this.employees.set(employees);this.departments.set(departments);this.types.set(types);this.loading.set(false);},error:()=>{this.error.set('loadFailed');this.loading.set(false);}});
  }
-  readonly employeeNames = computed(() => Object.fromEntries(
+  readonly employeeNames = computed<Partial<Record<number, string>>>(() => Object.fromEntries(
     this.employees().map(employee => [employee.id, employee.name])
   ));
-  readonly departmentKeys = computed(() => Object.fromEntries(
+  readonly departmentKeys = computed<Partial<Record<number, string>>>(() => Object.fromEntries(
     this.employees().map(employee => [employee.id, 'departmentNames.' + employee.departmentId])
   ));
  ask(id:number,action:LeaveAction){this.selected.set({id,action});}
